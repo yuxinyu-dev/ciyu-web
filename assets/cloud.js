@@ -45,7 +45,7 @@ const ciyuCloud=globalThis.ciyuCloud=(()=>{
  }
  function loginForm(phoneMode=!!auth?.phone&&!auth?.email){
    const label=phoneMode?'手机号':'邮箱';
-   show(uid?'重新登录':'登录词屿',hint('登录后自动同步学习进度、词书、笔记和偏好。游客记录只在确认合并后上传。')+
+   show(uid?'重新登录':'登录词屿',hint('登录服务由 Supabase Auth 提供。邮箱注册需要完成验证，手机号注册需要短信服务。')+hint('登录后自动同步学习进度、词书、笔记和偏好。游客记录只在确认合并后上传。')+
      '<form id="cloudLogin"><input class="field" required type="'+(phoneMode?'tel':'email')+'" autocomplete="'+(phoneMode?'tel':'email')+'" aria-label="'+label+'" placeholder="'+(phoneMode?'手机号（中国大陆默认 +86）':'邮箱地址')+'" '+(uid?'readonly value="'+esc(auth.email||auth.phone)+'"':'')+'>'+
      '<input class="field" required type="password" autocomplete="current-password" aria-label="密码" placeholder="密码（注册至少 8 位）">'+
      '<p class="hint" role="status"></p><button type="submit" class="primary wide">登录</button>'+

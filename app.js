@@ -191,7 +191,7 @@ scheduleMidnight();
 window.addEventListener('pageshow',refreshDay);
 window.addEventListener('focus',refreshDay);
 
-function sceneURL(i){return 'assets/wallpapers/wallpaper-'+String(scenes[i][0]+1).padStart(2,'0')+'.jpg'}
+function sceneURL(i){return 'assets/wallpapers/wallpaper-'+String(scenes[i][0]+1).padStart(2,'0')+'.png'}
 // Keep the caption separate from learning progress and the gallery's photo titles.
 const captionKey=key+'.caption';
 let captionState;

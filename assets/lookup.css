@@ -64,5 +64,6 @@ body.lookup main{padding:0 0 calc(36px + var(--safe-bottom,0px));margin:0;width:
 .examQuestion{margin:0;color:var(--ink);font-size:16px;line-height:1.65}
 .examLink{display:inline-block;margin:10px 10px 0 0;color:var(--primary);font-size:13px;text-decoration:none}
 .examLink:hover{text-decoration:underline}
+.examSource{display:block;margin-top:6px;color:var(--sub);font-size:12px}
 .examSectionTitle{margin:18px 0 4px;color:var(--sub);font-size:14px}
 .examLinks{padding-top:6px}
