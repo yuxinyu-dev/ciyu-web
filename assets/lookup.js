@@ -38,7 +38,8 @@ function examData(w){
  const links=[['cet4','四级真题'],['cet6','六级真题'],['ky','考研真题']].map(([id,label])=>'<a class="examLink" href="https://english-exam.lazynote.cn/'+(id==='ky'?'kaoyan':id)+'/words/'+encodeURIComponent(w)+'/" target="_blank" rel="noopener">打开'+label+'词条</a>').join('');
  if(!all.length&&!records.length)return '<p class="lookupEmpty">当前词条暂未标注考试词库。可先打开外部真题词条查询。</p>'+links;
  const rows=all.map(id=>'<div class="examRow"><b>'+esc(catalog[id]?.[1]||id)+'</b><span>'+esc(catalog[id]?.[2]||bookTitle(id)||id)+'</span></div>').join('');
- return '<div class="examIntro">这里显示词库收录的历年真题语境句。答案是该词在句中的中文释义，完整试卷、选项、听力原文与官方解析可从出处打开。</div>'+cards+(rows?'<h3 class="examSectionTitle">词库覆盖</h3>'+rows:'')+'<div class="examLinks">'+links+'</div>';
+ const bankCount=Number(globalThis.examBankMeta?.records||0);
+ return '<div class="examIntro">这里显示词库收录的历年真题语境句'+(bankCount?'（当前索引 '+bankCount.toLocaleString()+' 条）':'')+'。答案是该词在句中的中文释义，完整试卷、选项、听力原文与官方解析可从出处打开。</div>'+cards+(rows?'<h3 class="examSectionTitle">词库覆盖</h3>'+rows:'')+'<div class="examLinks">'+links+'</div>';
 }
 function lookupDetail(){
  const w=params.w,e=entry(w),tab=params.section||'dict';
