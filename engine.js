@@ -2,7 +2,7 @@
 const key = globalThis.ciyuCloud?.key || 'ciyu.study.1';
 const titles = {cet4:'大学英语四级', cet6:'大学英语六级', ky:'考研英语', custom:'我的词单'};
 const labels = {cet4:'四级', cet6:'六级', ky:'考研', custom:'自选'};
-const defaults = {scene:0, name:'词屿旅人', badge:'探索者', daily:true, sceneDay:dateKey(), goal:100, book:'cet4', accent:'en-GB', rate:1, auto:true, theme:'light', order:'recommended', meaning:false, size:1, session:20, review:100, include:false, spell:false, listen:false, split:false, explain:true, aid:'phr', reminder:'off'};
+const defaults = {scene:0, name:'词屿旅人', badge:'探索者', avatar:'', daily:true, sceneDay:dateKey(), goal:100, book:'cet4', accent:'en-GB', rate:1, auto:true, theme:'light', order:'recommended', meaning:false, size:1, session:20, review:100, include:false, spell:false, listen:false, split:false, explain:true, aid:'phr', reminder:'off'};
 const scheduler=FSRS.fsrs({learning_steps:['10m'],relearning_steps:['10m']});
 const ratings=[FSRS.Rating.Again,FSRS.Rating.Hard,FSRS.Rating.Good,FSRS.Rating.Easy];
 const oldIntervals=[0,1,2,4,7,15,30,60,120];

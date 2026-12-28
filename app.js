@@ -166,9 +166,9 @@ function results(source){
  const limit=params.limit||40;
  return `<div class="row spread counts">共 ${n} 词<div class="row">${page!=='search'?btn('exportList','导出','link')+btn('practiceList','开始练习','link'):''}</div></div>${list.slice(0,limit).map(page==='explore'?exploreRow:wordRow).join('')}${limit<n?btn('more','加载更多','wide neutral'):''}`;
 }
-const scenes=[[23,'Azure'],[0,'Breeze'],[6,'Galaxy',1],[2,'Summit',1],[13,'Coast',1],[15,'Stillness'],[11,'Paradise'],[3,'Mist'],[8,'Peak'],[12,'Venice'],[1,'Retreat'],[4,'Wave'],[7,'Meadow'],[10,'Sunset'],[9,'Dawn'],[16,'Ocean'],[17,'Horizon'],[18,'Lagoon'],[19,'Storm',1],[20,'Summer'],[22,'Spiral']];
+const scenes=Array.from({length:31},(_,i)=>[i,'壁纸 '+String(i+1).padStart(2,'0'),[3,9,10,17,21,22,26,27,28].includes(i)?1:0]);
 // Count calendar days, independent of daylight saving and the time of launch.
-const sceneHues=[183,19,253,350,174,200,153,210,206,340,166,198,100,34,22,193,217,171,231,189,36];
+const sceneHues=[183,19,253,350,174,200,153,210,206,340,166,198,100,34,22,193,217,171,231,189,36,168,205,278,342,27,190,225,146,315,85];
 function sceneIndex(day=dateKey()){
  const offset=options.daily?(Date.parse(day)-Date.parse(options.sceneDay))/86400000:0;
  return ((options.scene+offset)%scenes.length+scenes.length)%scenes.length;
@@ -191,7 +191,7 @@ scheduleMidnight();
 window.addEventListener('pageshow',refreshDay);
 window.addEventListener('focus',refreshDay);
 
-function sceneURL(i){return 'assets/p'+scenes[i][0]+'.jpg'}
+function sceneURL(i){return 'assets/wallpapers/wallpaper-'+String(scenes[i][0]+1).padStart(2,'0')+'.jpg'}
 // Keep the caption separate from learning progress and the gallery's photo titles.
 const captionKey=key+'.caption';
 let captionState;
@@ -210,6 +210,7 @@ function sceneCaption(i){
  try{localStorage.setItem(captionKey,JSON.stringify(captionState))}catch{}
  return word;
 }
+function avatarURL(){return options.avatar||'assets/bird.svg'}
 function homeSearch(){
  return `<label class="homeSearch">${I('search',19)}<input id="homeQuery" type="search" placeholder="搜索英文或中文释义" aria-label="搜索英文或中文释义" autocomplete="off" spellcheck="false"><button id="homeSearchSubmit" type="button">查词</button></label>`;
 }
@@ -220,13 +221,11 @@ function submitHomeSearch(){
  lookupEdit(value);
 }
 function home(){
- const i=sceneIndex(),white=scenes[i][2],word=sceneCaption(i),p=plan();
- const label=word[0].toUpperCase()+word.slice(1);
+ const i=sceneIndex(),white=scenes[i][2],p=plan();
  const due=reviewQueue(p);
  return `<section class="scenic ${white?'whiteink':''}" style="background-image:url(${sceneURL(i)})"><div class="landing">
- ${btn('profile','<img alt="" src="assets/bird.svg">','avatar','','个人主页')}
+ ${btn('profile','<img alt="" src="'+esc(avatarURL())+'">','avatar','','个人主页')}
  ${homeSearch()}
- ${btn('sceneWord',esc(label),'caption',word,'查看 '+label+' 的释义')}
  <div class="homeTasks">
  <div class="pair">${btn('study','Learn<em>'+p.bookTotal+'</em>','glass','fresh','学习新词，词书共 '+p.bookTotal+' 词')}${btn('study','Review<em>'+due.length+'</em>','glass','due','复习单词，共 '+due.length+' 词')}</div></div>
  <div class="dock">${icon('center','graduation-cap','学习中心','','',27)}${icon('content','layers','我的内容','','',25)}${icon('scenes','settings','外观与沉浸场景','','',25)}</div>
@@ -333,12 +332,12 @@ function content(){
  group(row('saved','错词本','history',state.mistakes.length+' 词','mistakes'),row('phrases','备考词组书','library'),row('allModes','全部练习','headphones'));
 }
 function profile(){
- return subbar('')+`<div class="profile"><img src="assets/bird.svg" alt=""><h2>${esc(options.name)}</h2>${btn('identity',I('badge-check',16)+esc(options.badge)+I('chevron-right',15),'pill')}</div>
+ return subbar('')+`<div class="profile"><img src="${esc(avatarURL())}" alt=""><h2>${esc(options.name)}</h2>${btn('identity',I('badge-check',16)+esc(options.badge)+I('chevron-right',15),'pill')}</div>
  <div class="duo">${btn('stats','已学单词<b>'+Object.keys(state.cards).length+'</b>','group')}${btn('features','学习工具<b>无限使用 '+I('chevron-right',17)+'</b>','group')}</div>`+
  group(ciyuCloud.row(),row('scenes','外观 & 沉浸场景','sun'),row('prefs','学习偏好','sliders-horizontal'),row('settings','更多设置','settings'));
 }
 function sceneGallery(){
- return subbar('外观与沉浸场景')+group(check('daily','每天自动换图','午夜更换风景、首页单词和学习配色，左右滑动也会换词'),sel('外观','theme',[['light','浅色'],['dark','深色'],['auto','跟随系统']]),sel('释义字号','size',[[1,'标准'],[1.15,'大'],[1.3,'特大']]))+
+ return subbar('外观与沉浸场景')+group(check('daily','每天自动换图','午夜更换风景和学习配色，左右滑动也会换图'),sel('外观','theme',[['light','浅色'],['dark','深色'],['auto','跟随系统']]),sel('释义字号','size',[[1,'标准'],[1.15,'大'],[1.3,'特大']]))+
  `<div class="gallery">${scenes.map(([,w],i)=>btn('scene',`<img alt="" loading="lazy" src="${sceneURL(i)}"><b>${w}</b>${i===sceneIndex()?I('check'):''}`,'',i)).join('')}</div>`;
 }
 function mySettings(){
@@ -346,6 +345,20 @@ function mySettings(){
  group(row('backup','导出完整备份','download'),row('restore','恢复备份','upload'),row('import','导入词表','book-copy'),row('notebooks','导出单词本 PDF','file-text'))+
  group(ciyuCloud.row(),row('about','关于词屿与数据来源','info'))+'<p class="hint">游客记录只保存在本机。卸载前请确认已同步或导出备份。</p>';
 }
+function pickAvatar(){
+ const input=$('#avatarFile');
+ if(input){input.value='';input.click()}
+}
+$('#avatarFile')?.addEventListener('change',async e=>{
+ const file=e.target.files?.[0];
+ if(!file)return;
+ if(!file.type.startsWith('image/'))return toast('请选择图片文件');
+ if(file.size>4000000)return toast('头像图片请控制在 4 MB 以内');
+ try{
+  const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+  options.avatar=String(data);save();close();render();toast('头像已更换');
+ }catch{toast('头像读取失败')}
+});
 function stats(){
  return subbar('学习记录')+forecast()+group(...Object.keys(state.days).sort().reverse().slice(0,365).map(k=>{
  const d=state.days[k];return `<div class="block"><h3>${k}　${formatTime(d.seconds)}</h3><p>新学 ${d.learn.length} · 复习 ${d.review.length} · 练习答对 ${d.correct} / ${d.total}</p></div>`}));
@@ -600,7 +613,8 @@ function act(a,v,b){
  case 'saved':return go('saved',{filter:v||'saved'});
  case 'scene':return switchScene(+v);
  case 'sceneWord':return go('detail',{w:v});
- case 'identity':return show('个人资料',listInput(options.name)+'<p>身份标识</p>'+sel('称号','badge',['探索者','四级备考中','六级备考中','考研人','终身学习者'])+btn('setName','保存','primary wide'));
+ case 'identity':return show('个人资料',`<div class="avatarEditor"><img src="${esc(avatarURL())}" alt="当前头像">${btn('avatarPick','更换头像','neutral wide')}</div>`+listInput(options.name)+'<p>身份标识</p>'+sel('称号','badge',['探索者','四级备考中','六级备考中','考研人','终身学习者'])+btn('setName','保存','primary wide'));
+ case 'avatarPick':return pickAvatar();
  case 'setName':options.name=$('#name').value.trim()||'词屿旅人';break;
  case 'goal':return openPace('goal');
  case 'pace':return openPace(v);
@@ -688,6 +702,7 @@ document.addEventListener('change',e=>{
  save();render();
 });
 document.addEventListener('input',e=>{if(e.target.id==='bookSearch'){params.term=e.target.value;$('#shelf').innerHTML=shelf()}else if(e.target.id==='query'){params.limit=40;params.q=e.target.value;if(page==='search')window.scrollTo(0,0);$('#results').innerHTML=results()}});
+document.addEventListener('focusin',e=>{if(page==='home'&&e.target.id==='homeQuery'){const value=e.target.value;openDictionary();if(value)lookupEdit(value)}});
 document.addEventListener('keydown',e=>{
  if(dialog.open||e.isComposing)return;
  if(page==='home'&&e.key==='Enter'&&e.target.id==='homeQuery'){e.preventDefault();submitHomeSearch();return}

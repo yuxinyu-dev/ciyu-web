@@ -33,9 +33,12 @@ function examData(w){
  const e=entry(w),ids=examBookIds.filter(id=>(lists[id]||[]).includes(w));
  const tagged=(e.b||[]).filter(id=>catalog[id]&&examBookIds.includes(id));
  const all=[...new Set([...ids,...tagged])];
- if(!all.length)return '<p class="lookupEmpty">当前词条暂未标注具体考试词库。</p>';
+ const records=(globalThis.examQuestionData?.[w]||[]);
+ const cards=records.map((item,i)=>'<article class="examCard"><div class="examMeta"><b>'+esc(item.exam)+'</b><span>'+esc(item.period)+' · '+esc(item.type)+'</span></div><h3>题目</h3><p class="examQuestion">'+esc(item.question)+'</p><h3>答案</h3><p>'+esc(item.answer)+'</p><a class="examLink" href="'+esc(item.source)+'" target="_blank" rel="noopener">查看出处与完整解析</a></article>').join('');
+ const links=[['cet4','四级真题'],['cet6','六级真题'],['ky','考研真题']].map(([id,label])=>'<a class="examLink" href="https://english-exam.lazynote.cn/'+(id==='ky'?'kaoyan':id)+'/words/'+encodeURIComponent(w)+'/" target="_blank" rel="noopener">打开'+label+'词条</a>').join('');
+ if(!all.length&&!records.length)return '<p class="lookupEmpty">当前词条暂未标注考试词库。可先打开外部真题词条查询。</p>'+links;
  const rows=all.map(id=>'<div class="examRow"><b>'+esc(catalog[id]?.[1]||id)+'</b><span>'+esc(catalog[id]?.[2]||bookTitle(id)||id)+'</span></div>').join('');
- return '<div class="examIntro">该词收录于以下考试词库，可作为备考范围参考。具体真题题干以对应考试资料为准。</div>'+rows;
+ return '<div class="examIntro">这里显示已整理的历年真题题目和答案。完整试卷、听力原文与解析可从出处打开。</div>'+cards+(rows?'<h3 class="examSectionTitle">词库覆盖</h3>'+rows:'')+'<div class="examLinks">'+links+'</div>';
 }
 function lookupDetail(){
  const w=params.w,e=entry(w),tab=params.section||'dict';
