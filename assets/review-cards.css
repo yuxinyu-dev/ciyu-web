@@ -1,0 +1,30 @@
+.reviewStudy .reviewGloss,.reviewGloss,.compareEntry p{white-space:pre-line;line-height:1.65}
+.reviewStudy .maskedWord{margin:clamp(30px,6vh,58px) 12px 0}
+.maskedWord i{display:block;width:48%;height:46px;border-radius:9px;background:linear-gradient(90deg,var(--lesson-card),transparent)}
+.maskedWord i+i{width:32%;height:25px;margin-top:10px}
+.reverseHint{margin:auto 0 0;text-align:center;font-size:14px;line-height:1.7;color:var(--lesson-muted)}
+.reviewStudy .lineAmber:after{content:'';border-radius:4px;background:#e7a72a}
+.learning .reviewStudy .lessonFoot{gap:4px}
+.reviewStudy .pick b{display:block}
+.reviewStudy .pick b+small{display:inline}
+.reviewStudy .glassEx{padding-bottom:7px}
+.reviewStudy .openContext{display:flex;margin:0 0 0 auto;color:var(--lesson-muted);font-size:13px;min-height:32px}
+.reviewStudy .lookupToken{display:inline;font:inherit;line-height:inherit;text-align:inherit}
+.lookupToken:active,.lookupToken:hover{background:#efb64755;border-radius:3px}
+.compareEntry{padding:10px 0}
+.compareEntry+.compareEntry{border-top:1px solid var(--line)}
+.compareEntry .row button:first-child{font-weight:650;font-size:19px;color:var(--accent)}
+.compareEntry+.compareEntry .row button:first-child{color:var(--error)}
+.compareEntry small{display:block;margin-top:6px;color:var(--muted)}
+.contextDeck{display:flex;flex-direction:column;flex:1;background:var(--paper);color:var(--lesson-ink);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px #12292522;touch-action:pan-y}
+.contextTop{display:flex;flex-direction:column;min-height:42vh;gap:12px;padding:18px;background:linear-gradient(145deg,#132e37d9,#142613ee),url(p23.jpg) center/cover;color:white}
+.contextTop small,.contextTop p{opacity:.86}
+.contextTop .icon{color:white}
+.contextTop .icon.on,.contextTop mark{color:#ffbf6b;background:none}
+.contextText{margin-top:auto;font-size:21px;font-weight:600;line-height:1.52}
+.contextMeaning{padding:22px 18px}
+.contextMeaning button{font-size:21px;font-weight:650}
+.contextMeaning .gloss{margin:10px 0}
+.deckNav{display:flex;align-items:center;justify-content:center;gap:16px;font-size:13px;margin-top:10px}
+@media(max-height:660px){.learning .reviewStudy .headword{padding-top:18px}.reviewStudy .reverseHint{font-size:13px}}
+.reviewOverview .neutral{margin-top:10px;font-size:14px}

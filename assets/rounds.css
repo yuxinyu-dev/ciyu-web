@@ -1,0 +1,119 @@
+/* A quiet, fluid surface for the three learning rounds. */
+.learning{
+  --lesson-ink:#183631;
+  --lesson-muted:#52756d;
+  --lesson-card:rgba(250,255,252,.56);
+  --lesson-edge:rgba(255,255,255,.46);
+  --lesson-shadow:0 10px 30px rgba(43,91,79,.07);
+  --text:var(--lesson-ink);
+  --muted:var(--lesson-muted);
+  --accent:#227c67;
+  --wash:var(--lesson-card);
+  color:var(--lesson-ink);
+  background:radial-gradient(ellipse at 10% 0%,#edf5d9 0%,transparent 38%),radial-gradient(ellipse at 100% 60%,#b3ded1 0%,transparent 45%),linear-gradient(150deg,#d8ebdd,#b7dcd3 55%,#dcebe3);
+  background-size:130% 130%,140% 140%,100% 100%;
+  background-attachment:fixed;
+  animation:lessonAtmosphere 24s ease-in-out infinite alternate;
+}
+@keyframes lessonAtmosphere{from{background-position:0% 0%,100% 50%,center}to{background-position:20% 15%,75% 70%,center}}
+@keyframes lessonArrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes answerArrive{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.learning .immersion{padding-top:max(clamp(18px,4.5vh,42px),env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.learning .lessonBar{gap:2px;color:var(--lesson-muted)}
+.learning .lessonBar>span:first-of-type{margin-right:0;font-size:12px;white-space:nowrap}
+.learning .lessonBar:not(:has(.roundName))>span:first-of-type{margin-right:auto}
+.learning .roundName{margin:0 auto 0 7px;padding:4px 9px;border-radius:20px;background:#ffffff69;color:#4c756a;font-size:11px;line-height:1;white-space:nowrap}
+.learning .lessonBar .icon,.learning .lessonBar .under,.learning .lessonBar .disabled{width:36px;height:38px}
+.learning .lessonBar .under{font-size:14px;text-decoration-color:#70958b;text-underline-offset:4px}
+.learning .lessonBar .on{color:#bf8242}
+.learning .headword{padding:clamp(30px,6vh,58px) 12px 0;animation:lessonArrive .35s ease-out both}
+.learning .headword h1{font-size:clamp(34px,10vw,48px);font-weight:700;letter-spacing:-.045em;line-height:1.14}
+.learning .headword h1.long{font-size:clamp(26px,7.6vw,38px)}
+.learning .wordToggle{display:inline;max-width:100%;text-align:left;font:inherit;letter-spacing:inherit;line-height:inherit;overflow-wrap:anywhere;vertical-align:baseline}
+.learning .wordToggle .stressed{color:#177760}
+.learning .wordToggle .syllableDot{color:#7aada0;padding:0 .025em}
+.learning .roundDots{display:inline-flex;vertical-align:middle;align-items:center;gap:4px;margin-left:9px}
+.learning .roundDots i{display:block;width:5px;height:5px;border-radius:50%;background:#91b6aa}
+.learning .roundDots i.done{background:#6eae98}
+.learning .roundDots i.current{width:8px;height:8px;background:#287d68;box-shadow:0 0 0 3px #6db59a35}
+.learning .sound{color:var(--lesson-muted);font-size:15px;padding-top:12px}
+.learning .sound span{background:#f5fffa69;color:#487669;padding:4px 9px}
+.learning .guide{margin:12px 12px 22px;color:var(--lesson-muted);line-height:1.6}
+.learning .gloss{margin-left:12px;margin-right:12px;line-height:1.6}
+.learning .choices{gap:10px;padding-top:12px}
+.learning .pick{min-height:clamp(62px,8.8vh,84px);padding:12px 17px;border:1px solid var(--lesson-edge);border-radius:16px;background:var(--lesson-card);box-shadow:var(--lesson-shadow);line-height:1.45;animation:lessonArrive .35s ease-out both;transition:background .18s,border-color .18s,transform .18s}
+.learning .pick:nth-child(2){animation-delay:.035s}.learning .pick:nth-child(3){animation-delay:.07s}.learning .pick:nth-child(4){animation-delay:.105s}
+.learning .pick small{font-size:12px;letter-spacing:.02em;margin-bottom:4px}
+.learning .pick:active{background:#fafffbd9;border-color:#76b9a4;transform:scale(.985)}
+.learning .glassEx,.learning .memory,.learning .plainAid,.learning .recallExample,.learning .recallHint{background:var(--lesson-card);border:1px solid var(--lesson-edge);border-radius:17px;box-shadow:var(--lesson-shadow)}
+.learning .glassEx,.learning .memory,.learning .plainAid{animation:answerArrive .3s ease-out both}
+.learning .memory{animation-delay:.05s}
+.learning .recallExample,.learning .recallHint{padding:18px;margin:14px 0;line-height:1.65;overflow-wrap:anywhere;animation:lessonArrive .35s ease-out both}
+.learning .recallExample{font-size:calc(17px * var(--zoom))}
+.learning .recallHint{color:var(--lesson-muted);font-size:calc(15px * var(--zoom))}
+.learning .paneBar{border-color:#3974601c}
+.learning .paneBar .chosen{background:#ffffff9c;color:#245e50}
+.learning .lessonFoot{gap:12px;min-height:66px;padding:clamp(16px,3vh,30px) 0 4px}
+.learning .lessonFoot button{min-height:44px;border-radius:14px;font-size:15px}
+.learning .lessonFoot button:active{background:#ffffff60}
+.learning .lessonFoot .lineGreen:after{background:#2d9478}
+.learning .lessonFoot .lineRed:after{background:#d68379}
+[data-theme=dark] .learning{
+  --lesson-ink:#e5f3ea;--lesson-muted:#a9c9bb;--lesson-card:rgba(220,249,232,.09);--lesson-edge:rgba(216,255,232,.12);--lesson-shadow:0 10px 30px #071c181a;
+  --text:var(--lesson-ink);--muted:var(--lesson-muted);--accent:#90d9b7;--wash:var(--lesson-card);
+  background:radial-gradient(ellipse at 10% 0%,#345a48 0%,transparent 42%),radial-gradient(ellipse at 100% 60%,#234d46 0%,transparent 48%),linear-gradient(150deg,#1c3931,#193a34 55%,#263b32);
+  background-size:130% 130%,140% 140%,100% 100%;
+}
+[data-theme=dark] .learning .roundName,[data-theme=dark] .learning .sound span{background:#d7ffea16;color:#b0d8c3}
+[data-theme=dark] .learning .wordToggle .stressed{color:#a1e3be}
+[data-theme=dark] .learning .wordToggle .syllableDot{color:#72b39a}
+[data-theme=dark] .learning .roundDots i{background:#658d7b}
+[data-theme=dark] .learning .roundDots i.current{background:#9de6bc}
+[data-theme=dark] .learning .paneBar .chosen{background:#d8ffe322;color:#e2f6e9}
+[data-theme=dark] .learning .pick:active,[data-theme=dark] .learning .lessonFoot button:active{background:#dcffe32b}
+@media(max-width:355px){
+ .learning .lessonBar .icon,.learning .lessonBar .under,.learning .lessonBar .disabled{width:30px}
+ .learning .roundName{font-size:10px;margin-left:4px;padding:4px 6px}
+ .learning .headword{padding-left:8px;padding-right:8px}
+ .learning .guide,.learning .gloss{margin-left:8px;margin-right:8px}
+ .learning .pick{padding:10px 13px}
+}
+@media(max-height:650px){
+ .learning .immersion{padding-top:max(10px,env(safe-area-inset-top))}
+ .learning .headword{padding-top:14px}
+ .learning .choices{gap:7px}
+ .learning .pick{min-height:53px;padding-top:8px;padding-bottom:8px}
+ .learning .lessonFoot{min-height:48px;padding:10px 0 2px}
+ .learning .answers{height:auto;min-height:100dvh}
+}
+@media(prefers-reduced-motion:reduce){
+ .learning,.learning .headword,.learning .pick,.learning .glassEx,.learning .memory,.learning .plainAid,.learning .recallExample,.learning .recallHint{animation:none;transition:none}
+}
+
+.headword .wordToggle{display:inline;font:inherit;letter-spacing:inherit;text-align:inherit;overflow-wrap:anywhere;cursor:pointer}
+.wordToggle .stressed{color:var(--accent)}
+.wordToggle .syllableDot{color:var(--muted)}
+.learning .recallBody{display:flex;flex:auto;flex-direction:column;justify-content:center;padding:5vh 0 8vh}
+.learning .recallExample mark{background:none;color:inherit;font-weight:700}
+.learning .recallExample .icon{float:right}
+.learning .recallExample p{margin:12px 0 0;font-size:.88em;color:var(--lesson-muted)}
+.learning .revealHint{align-self:center;border-radius:26px;background:var(--lesson-card);padding:10px 16px;color:var(--lesson-muted);font-size:14px}
+.learning .recallHint{background:none;border:0;box-shadow:none;text-align:center;margin-top:auto;margin-bottom:0}
+.learning .pick.match{background:#6cd2b991;border-color:#319c7e66}
+.learning .pick.mismatch{background:#ec949180;border-color:#d9766f66}
+.learning .pick b{display:inline-block;margin-right:10px}
+.learning .pick b+small{display:inline-block;margin-right:6px}
+.learning .lessonBar .roundName{flex-shrink:0}
+.learning .recallBody .recallExample{overflow:auto}
+@media(max-width:355px){.learning .lessonBar{gap:0}.learning .lessonBar .roundName{margin-left:3px;padding:4px 5px}}
+
+/* Daily colours share a base hue with the landscape. */
+:root:not([data-theme=dark]) .learning{
+ --lesson-ink:hsl(var(--scene-hue),32%,17%);
+ --lesson-muted:hsl(var(--scene-hue),21%,34%);
+ --lesson-card:#ffffff85;
+ background-image:radial-gradient(ellipse at 10% 0%,hsl(calc(var(--scene-hue) - 36),68%,93%),transparent 42%),radial-gradient(ellipse at 98% 65%,hsl(var(--scene-hue),45%,80%),transparent 50%),linear-gradient(155deg,hsl(var(--scene-hue),46%,88%),hsl(calc(var(--scene-hue) + 22),37%,84%));
+}
+[data-theme=dark] .learning{background-image:radial-gradient(ellipse at 10% 0%,hsl(var(--scene-hue),32%,25%),transparent 44%),linear-gradient(150deg,hsl(var(--scene-hue),32%,13%),hsl(calc(var(--scene-hue) + 26),29%,17%))}
+:root:not([data-theme=dark]) body:not(.learning):not([data-page=home]):not([data-page=books]){--bg:hsl(var(--scene-hue),27%,96%);background:var(--bg)}
+:root:not([data-theme=dark]) .learning .wordToggle .stressed{color:hsl(calc(var(--scene-hue) + 8),69%,29%)}

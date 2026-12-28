@@ -1,0 +1,20 @@
+词屿 · 英语书写音节和主重音
+
+词屿结合发音词典、英文断词表和人工校订，在单词字母之间插入中点。中点用于拼读辅助，不能完整表达实际语流中的弱读、连读、音节省略或所有英美读音差异。部分词有多种读音或按词性改变重音，展示的是一种参考读法。未能可靠对齐的词条留空。单音节词不插入中点。
+
+1. Carnegie Mellon University Pronouncing Dictionary
+https://github.com/cmusphinx/cmudict
+根据 cmudict.dict 中的美式发音确定音节数和主重音。版权、许可和免责声明全文同 Enrich.txt 第 4 节（CMU Pronouncing Dictionary）。
+
+2. Moby Hyphenator II，Grady Ward
+https://github.com/Hyneman/moby-project/blob/672f6bdca054c42d375f065ffee87e8ceba0c242/readme.md
+https://github.com/Hyneman/moby-project/tree/672f6bdca054c42d375f065ffee87e8ceba0c242/moby/mhyph
+Moby Project 后续公有领域声明（项目总说明）：
+The Moby lexicon project is complete and has
+been place into the public domain. Use, sell,
+rework, excerpt and use in any way on any platform.
+仅把断词位置用作候选，结合发音音节数核对，排除缺少元音等可疑分法，部分词由词屿人工校订。
+
+3. ECDICT（MIT）
+https://github.com/skywind3000/ECDICT
+部分缺少美式发音或有多种读法的词条，参考本地词典中的音标进行校验。完整许可见 ECDICT.txt。

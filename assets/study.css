@@ -1,0 +1,37 @@
+.studyGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:24px}
+.studyTool{display:grid;grid-template-columns:auto 1fr;justify-items:start;gap:3px 12px;text-align:left;padding:18px 14px;background:var(--paper);border-radius:17px}
+.studyTool svg{grid-row:span 2;align-self:center;color:var(--accent)}
+.studyTool:nth-child(3n+2) svg{color:#278f86}
+.studyTool:nth-child(3n) svg{color:#7583ce}
+.studyTool small,.forecast small,.forecast p,.dueInfo{color:var(--muted);font-size:12px}
+.studyTool b{font-size:15px}
+.scope{display:flex;gap:20px;margin-bottom:14px}
+.scope button{padding:5px 0;color:var(--muted)}
+.scope .active{color:var(--accent);border-bottom:2px solid currentColor;font-weight:600}
+.forecast{padding:20px}
+.forecast .bars{display:flex;justify-content:space-between;align-items:stretch;margin:20px 0 13px}
+.forecast .bars button{flex-direction:column;justify-content:end;flex:1;gap:6px;font-size:13px}
+.forecast i{display:block;width:50%;max-width:26px;border-radius:5px 5px 1px 1px;background:#79b9b0}
+.forecast button:first-child i{background:var(--primary)}
+.forecast .wide{margin-top:16px}
+.dueInfo{display:flex;align-items:center;gap:6px;padding:12px 0}
+.gradeChoices{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.gradeChoices button{padding:12px 6px;border-radius:12px;background:var(--neutral)}
+.gradeChoices button:first-child{color:var(--error)}
+.gradeChoices button:last-child{color:var(--accent)}
+.glassEx .example small{max-width:55%;overflow-wrap:anywhere}
+@media(max-width:355px){
+ .studyTool{grid-template-columns:1fr;padding:13px;gap:4px}
+ .studyTool svg{grid-row:auto;margin-bottom:4px}
+ .forecast{padding:13px}
+ .forecast small{font-size:11px}
+}
+@media(max-height:650px){
+ .answers .memory .paneText{max-height:20vh}
+ .answers .memory{min-height:148px}
+}
+
+.studyPhrase{display:flex;justify-content:space-between;align-items:center;padding:7px 0;gap:8px;border-bottom:1px solid var(--line)}
+.studyPhrase button:first-child{display:block;text-align:left;flex:1;font-size:calc(15px * var(--zoom));overflow-wrap:anywhere}
+.studyPhrase b{font-weight:600;margin-right:4px}
+.studyPhrase .icon{flex:none}

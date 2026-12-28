@@ -1,0 +1,28 @@
+词屿离线词库来源与使用说明
+
+1. ECDICT（MIT）
+https://github.com/skywind3000/ECDICT
+中文释义、部分英文释义、音标、词形、词频、短语以及中考、高考、四级、六级、考研、雅思、托福和 GRE 等标签来自此项目。保留含中文释义的独立英文词条，以小写形式去重，依据标签选录并按词频排序。四级、六级和考研开头另安排一组精选词。短语通过介词等形式筛选，部分措辞经过整理。词典的考试标签不代表最新官方大纲、真题频率或考试出题方认证。详见 ECDICT.txt。
+
+2. Princeton WordNet 3.0
+https://wordnet.princeton.edu/
+WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved.
+按照各义项的词集、反义关系与构词关系组织近义、反义、词族、英语释义和英文例句。仅收录在本地词典中可查的关联词。部分词的近义分组由词屿单独整理。近义词在特定义项下有联系，替换时还需考虑语境、语体和搭配。授权原文见 WordNet.txt。
+
+3. Tatoeba 与 ManyThings
+https://tatoeba.org/  ·  https://www.manythings.org/anki/
+Attribution: www.manythings.org/anki and tatoeba.org
+Tatoeba bilingual example sentences — Creative Commons Attribution 2.0 France.
+https://creativecommons.org/licenses/by/2.0/fr/
+双语例句按长度和词形筛选。英文、中文和原作者署名随每组句对保存，署名依次为英文和中文句子的编号及贡献者。可将编号填入以下地址查看原句
+https://tatoeba.org/en/sentences/show/编号
+双语语料可能包含繁体中文、口语或翻译差异。以上许可仅对应来自 Tatoeba 的句子。
+
+4. 词屿自编内容
+tools/featured.tsv 收录自编例句、助记说明、选词释义、搭配和分义近反词。另有手工整理的词根组以及依据 WordNet 词族和词形变化生成的词缀提示。词根和词义说明用于辅助记忆。资料未收录专有会员词典或官方历年试题库。
+
+复现数据
+下载以下三个文件并依次保存为项目根目录下 .work/ecdict.csv、.work/wordnet.zip 和 .work/cmn-eng.zip，再从项目根目录运行 python tools/lexicon.py。上游文件可能更新，生成数量随版本变化。
+https://raw.githubusercontent.com/skywind3000/ECDICT/master/ecdict.csv
+https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip
+https://www.manythings.org/anki/cmn-eng.zip

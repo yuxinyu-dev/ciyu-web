@@ -1,0 +1,74 @@
+:root{
+ --safe-top:env(safe-area-inset-top,0px);
+ --safe-bottom:env(safe-area-inset-bottom,0px);
+ --safe-left:env(safe-area-inset-left,0px);
+ --safe-right:env(safe-area-inset-right,0px);
+}
+/* The photograph fills the window. Only controls respect display cutouts. */
+.scenic{
+ min-height:0;
+ padding-inline:var(--safe-left) var(--safe-right);
+ color:#1c2023;
+}
+.scenic::before{
+ background:linear-gradient(165deg,#f7f4f059,#eef2f660 38%,#dbe1e648 74%,#e9eef34f);
+ backdrop-filter:saturate(.68) contrast(.83) blur(1.1px);
+ -webkit-backdrop-filter:saturate(.68) contrast(.83) blur(1.1px);
+}
+.scenic.whiteink{color:#fff}
+.scenic.whiteink::before{background:linear-gradient(#13223347,#15233850 50%,#18253270)}
+.landing .avatar{
+ top:max(5.6%,calc(var(--safe-top) + 4px));
+ width:clamp(42px,12vw,60px);
+ background:#ffffff98;
+ border:2px solid #20272e33;
+ box-shadow:none;
+}
+.landing .avatar img{opacity:.9}
+.landing .caption{
+ top:29%;letter-spacing:.005em;font-weight:600;
+ font-size:clamp(30px,min(11vw,7vh),60px);
+ text-shadow:none;
+}
+.landing .homeTasks{bottom:max(13.3%,calc(var(--safe-bottom) + 64px))}
+.homeTasks .pair{gap:4.85%}
+.homeTasks .glass{
+ height:clamp(66px,9vh,104px);
+ padding:0 4.9%;gap:2px;
+ border:0;border-radius:clamp(8px,2.3vw,13px);box-shadow:none;
+ background:rgba(255,255,255,.38);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+ color:#202224;font:500 clamp(19px,5.65vw,30px)/1.15 system-ui,sans-serif;
+ letter-spacing:0;
+}
+.whiteink .homeTasks .glass{background:#ffffffaf}
+.homeTasks .glass em{color:#df670e;font-size:.82em;font-weight:400}
+.landing .dock{bottom:max(calc(5.1% - 24px),calc(var(--safe-bottom) + 2px));padding:0 1.2%}
+.dock .icon{filter:none}
+.dock svg{stroke-width:1.9}
+:root:not([data-theme=dark]) .learning{
+ --lesson-ink:#233136;--lesson-muted:#50646b;
+ --lesson-card:#ffffff75;--lesson-edge:#ffffff30;--lesson-shadow:none;
+ background-image:radial-gradient(ellipse at top left,#fffcf76b,transparent 65%),
+ linear-gradient(152deg,hsl(var(--scene-hue),32%,92%),hsl(calc(var(--scene-hue) + 19),31%,83%));
+}
+.learning .immersion{
+ padding-top:max(4vh,calc(var(--safe-top) + 8px));
+ padding-bottom:max(14px,calc(var(--safe-bottom) + 5px));
+ margin-inline:var(--safe-left) var(--safe-right);
+}
+.learning .headword h1{font-weight:600;letter-spacing:-.025em}
+.learning .pick{border-radius:12px;font-weight:400}
+.learning .sound span,.learning .roundName{color:var(--lesson-muted)}
+@media(max-height:550px){
+ .landing .avatar{top:max(10px,var(--safe-top));width:39px}
+ .landing .caption{top:26%;font-size:clamp(23px,8vh,36px)}
+ .landing .homeTasks{bottom:calc(54px + var(--safe-bottom))}
+ .homeTasks .glass{height:58px;min-height:52px;font-size:18px}
+ .landing .dock{bottom:var(--safe-bottom)}
+}
+.scenic { touch-action: pinch-zoom; }
+@media (prefers-reduced-motion: no-preference) {
+ body[data-page="search"] .shell { animation: dictionaryOpen .19s ease-out; }
+ @keyframes dictionaryOpen { from { transform:translateY(32px); opacity:.5 } }
+}

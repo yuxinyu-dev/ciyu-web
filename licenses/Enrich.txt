@@ -1,0 +1,58 @@
+词屿 · 补充词库
+
+本地词书中的词头与词序来源见 Community.txt。本补充包只增加查询内容，不改变词书排序、考试归属或人工精选释义。各类资料的许可分别适用。
+
+1. ECDICT（MIT）
+https://github.com/skywind3000/ECDICT
+补充关联词释义、词形和词典收录的短语，保留部分专业词组。按词条筛选，调整了中文标点、词性前缀和显示顺序。完整版权及许可见 ECDICT.txt。
+
+2. Princeton WordNet 3.0
+WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved.
+https://wordnet.princeton.edu/
+英文例句、按义项整理的近义和反义，以及构词相关词。构词提示由词屿根据关联词的拼写与后缀整理，用于记忆，不构成历史词源解释。完整版权及许可见 WordNet.txt。
+
+3. Tatoeba 和 ManyThings
+Attribution: www.manythings.org/anki and tatoeba.org
+https://www.manythings.org/anki/  ·  https://tatoeba.org/
+Creative Commons Attribution 2.0 France
+https://creativecommons.org/licenses/by/2.0/fr/
+每组双语句对的两个句子编号和原作者随例句显示，在 https://tatoeba.org/en/sentences/show/ 后填写编号可查看原句。原文保留繁简体差异。部分例句按单词的复数、时态或分词匹配，原句不改写。另有词屿自编例句，独立标注。
+
+4. CMU Pronouncing Dictionary
+https://github.com/cmusphinx/cmudict
+缺少音标的部分词条取自 cmudict.dict 的首个发音，使用词屿的转换程序将 ARPAbet 转写为美式宽式国际音标。重音位置由近似音节边界推算。部分多词表达展示逐词读音，不标记连读、弱读等语流变化。另有少量手工补注。许可原文如下。
+
+Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+   The contents of this file are deemed to be source code.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the
+   distribution.
+
+This work was supported in part by funding from the Defense Advanced
+Research Projects Agency, the Office of Naval Research and the National
+Science Foundation of the United States of America, and by member
+companies of the Carnegie Mellon Sphinx Speech Consortium. We acknowledge
+the contributions of many volunteers to the expansion and improvement of
+this dictionary.
+
+THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND
+ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY
+NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
