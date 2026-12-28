@@ -299,7 +299,7 @@ function center(){
  const head=`<div class="subbar">${icon('back','chevron-down','返回')}<div class="seg">${btn('panel','我的学习',prefs?'':'selected','center')}${btn('panel','学习偏好',prefs?'selected':'','prefs')}</div>${icon('search','search','查单词')}</div>`;
  if(prefs)return head+
  group(sel('学习提醒','reminder',[['off','关闭'],['08','每天 08:00'],['12','每天 12:00'],['18','每天 18:00'],['21','每天 21:00']]))+
- group(sel('单词发音类型','accent',[['en-GB','英式'],['en-US','美式']]),check('auto','自动发音'),sel('朗读速度','rate',[.6,.8,1,1.2,1.5].map(n=>[n,n+' ×'])),native?.packStatus?row('voicePack','离线发音包','volume-2','按词书下载'):'')+
+ group(sel('单词发音类型','accent',[['en-GB','英式'],['en-US','美式']]),check('auto','自动发音'),sel('朗读速度','rate',[.6,.8,1,1.2,1.5].map(n=>[n,n+' ×'])),sel('释义字号','size',[[1,'标准'],[1.15,'大'],[1.3,'特大']]),native?.packStatus?row('voicePack','离线发音包','volume-2','按词书下载'):'')+
  group(check('spell','拼写','每小结结束后练习拼写'),row('goal','学习计划','',goalLabel))+
  group(row('pace','学习节奏','',options.session+' 词/小结','session'),row('pace','复习节奏','',options.reviewMode==='continuous'?'新模式 · '+options.review+' 词/小结':'旧模式 · '+options.review+' 词/组','review'))+
  group(check('listen','听音选义题型','复习时先听发音选择释义'),sel('助记顺序','aid',[['phr','词组搭配优先'],['syn','近义词优先'],['fam','派生词优先'],['root','词根优先']]),check('split','拆分助记','看答案时自动分音，随时可点单词切换'),check('explain','混淆项辨析','显示错误选项对应的英文单词'))+
@@ -337,7 +337,7 @@ function profile(){
  group(ciyuCloud.row(),row('scenes','外观 & 沉浸场景','sun'),row('prefs','学习偏好','sliders-horizontal'),row('settings','更多设置','settings'));
 }
 function sceneGallery(){
- return subbar('外观与沉浸场景')+group(check('daily','每天自动换图','午夜更换风景和学习配色，左右滑动也会换图'),sel('外观','theme',[['light','浅色'],['dark','深色'],['auto','跟随系统']]),sel('释义字号','size',[[1,'标准'],[1.15,'大'],[1.3,'特大']]))+
+ return subbar('外观与沉浸场景')+group(check('daily','每天自动换图','午夜更换风景和学习配色，左右滑动也会换图'),sel('外观','theme',[['light','浅色'],['dark','深色'],['auto','跟随系统']]))+
  `<div class="gallery">${scenes.map(([,w],i)=>btn('scene',`<img alt="" loading="lazy" src="${sceneURL(i)}"><b>${w}</b>${i===sceneIndex()?I('check'):''}`,'',i)).join('')}</div>`;
 }
 function mySettings(){

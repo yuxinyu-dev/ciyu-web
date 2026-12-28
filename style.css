@@ -143,6 +143,7 @@ body:has(dialog[open]){overflow:hidden}
 .dock .icon{width:43px;height:50px;color:inherit;filter:drop-shadow(0 0 5px #fff6)}
 .dock svg{stroke-width:2.15}
 @media(min-width:720px){.landing{max-width:880px}.glass{width:48%;background:#ffffff88}.dock{bottom:3%}}
+@media(min-width:720px){.scenic{background-size:100% 100%}}
 
 :root{--bg:#f4f4f6;--primary:#eb700f;--accent:#df6508;--soft:#fff0e3;--text:#222;--neutral:#f1f1f3;--line:#efeff1;--muted:#808084;--radius:15px}
 .shell{max-width:680px;padding:0 17px}
