@@ -48,3 +48,11 @@ body.lookup main{padding:0 0 calc(36px + var(--safe-bottom,0px));margin:0;width:
  body.lookup[data-page=search] .shell{animation:lookupDrop .2s ease-out}
  @keyframes lookupDrop{from{transform:translateY(-38px);opacity:.4}}
 }
+.lookupTabs{justify-content:flex-start;gap:16px;overflow-x:auto;scrollbar-width:none}
+.lookupTabs::-webkit-scrollbar{display:none}
+.lookupTabs button{flex:none;white-space:nowrap}
+.examIntro{padding:12px 14px;margin-bottom:14px;border-radius:12px;background:var(--tint);color:var(--sub);font-size:14px}
+.examRow{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--tint)}
+.examRow:last-child{border-bottom:0}
+.examRow b{min-width:48px;color:var(--orange);font-size:16px}
+.examRow span{color:var(--ink);font-size:15px}

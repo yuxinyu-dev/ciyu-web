@@ -264,3 +264,15 @@ mark{color:var(--accent);background:none;font-weight:700}
 .printing #app{display:none}.printing #printing{display:block;background:white;color:black}
 @media print{body{background:white;color:black}#app,#toast,dialog{display:none!important}#printing{display:block;font:12pt/1.45 sans-serif;columns:2}}
 
+
+/* Homepage dictionary search */
+.homeSearch{position:absolute;z-index:2;top:5.5%;left:50%;transform:translateX(-50%);width:min(520px,76vw);height:48px;display:flex;align-items:center;gap:10px;padding:0 10px 0 16px;border:1px solid #17332f22;border-radius:16px;background:#ffffffc7;color:#43635a;box-shadow:0 8px 24px #163b3320;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);user-select:text}
+.homeSearch:focus-within{border-color:#17795e88;box-shadow:0 0 0 3px #17795e22,0 8px 24px #163b3320}
+.homeSearch svg{flex:none}
+.homeSearch input{width:100%;height:100%;border:0;outline:0;background:transparent;color:#173830;font-size:16px;user-select:text}
+.homeSearch input::placeholder{color:#58726b}
+.homeSearch button{flex:none;padding:6px 10px;border:0;border-radius:10px;background:#17795e;color:white;font-size:13px;font-weight:600;cursor:pointer}
+.whiteink .homeSearch{background:#102d2dcc;border-color:#ffffff55;color:#eaf8f4}
+.whiteink .homeSearch input{color:#fff}
+.whiteink .homeSearch input::placeholder{color:#d7ece7}
+@media(max-width:520px){.homeSearch{top:5%;width:70vw;height:44px;padding-left:12px}.homeSearch input{font-size:14px}.homeSearch button{padding:5px 8px}}

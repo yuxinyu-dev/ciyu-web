@@ -28,9 +28,18 @@ function lookupResults(){
  return list.slice(0,limit).map(w=>`<div class="lookupRow">${btn('detail','<span>'+esc(wordSpelling(w))+'</span><small>'+esc(short(w).replace(/^a\. /,'adj. '))+'</small>','wordtext',w)}${lookupStar(w)}</div>`).join('')+
  (list.length>limit?btn('more','加载更多','link wide'):'')+(!q&&recent.length?btn('lookupForget','清空查词记录','link wide'):'');
 }
+const examBookIds=['cet4','cet6','ky','gk','zk','ielts','toefl','gre'];
+function examData(w){
+ const e=entry(w),ids=examBookIds.filter(id=>(lists[id]||[]).includes(w));
+ const tagged=(e.b||[]).filter(id=>catalog[id]&&examBookIds.includes(id));
+ const all=[...new Set([...ids,...tagged])];
+ if(!all.length)return '<p class="lookupEmpty">当前词条暂未标注具体考试词库。</p>';
+ const rows=all.map(id=>'<div class="examRow"><b>'+esc(catalog[id]?.[1]||id)+'</b><span>'+esc(catalog[id]?.[2]||bookTitle(id)||id)+'</span></div>').join('');
+ return '<div class="examIntro">该词收录于以下考试词库，可作为备考范围参考。具体真题题干以对应考试资料为准。</div>'+rows;
+}
 function lookupDetail(){
  const w=params.w,e=entry(w),tab=params.section||'dict';
- const sections={dict:'词典',ex:'例句',fam:'派生',root:'词根',syn:'近义',phr:'搭配'};
+ const sections={dict:'词典',ex:'例句',fam:'派生',root:'词根',syn:'近义',exam:'真题',phr:'搭配'};
  const badge=labels[e.b?.[0]]||['cet4','cet6','ky'].filter(id=>bookWords(id).includes(w)).map(id=>labels[id])[0];
  const meaning=(state.custom[w]||e.c||'').replace(/^a\. /,'adj. ');
  let content;
@@ -40,6 +49,7 @@ function lookupDetail(){
   if(!content)content=examples(w).slice(0,1).map((s,i)=>exampleCard(w,s,i)).join('')||'<p>'+esc(meaning)+'</p>';
   content+=Object.entries(e.f||{}).map(([k,v])=>btn('say',esc(forms[k]||k)+' · '+esc(v),'chip',v)).join('');
  }else if(tab==='ex')content=examples(w).map((s,i)=>exampleCard(w,s,i)).join('');
+ else if(tab==='exam')content=examData(w);
  else content=memoryData(w,true)[tab];
  return lookupBar(w)+`<div class="lookupHead"><strong>${esc(wordSpelling(w))}</strong>${badge?'<small>'+esc(badge)+'</small>':''}${lookupStar(w)}</div>
  <div class="lookupAudio">${btn('say',accentName()+I('volume-2',13),'',w,'朗读单词')}${phon(w)}</div>

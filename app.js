@@ -210,12 +210,22 @@ function sceneCaption(i){
  try{localStorage.setItem(captionKey,JSON.stringify(captionState))}catch{}
  return word;
 }
+function homeSearch(){
+ return `<label class="homeSearch">${I('search',19)}<input id="homeQuery" type="search" placeholder="搜索英文或中文释义" aria-label="搜索英文或中文释义" autocomplete="off" spellcheck="false"><button id="homeSearchSubmit" type="button">查词</button></label>`;
+}
+function submitHomeSearch(){
+ const value=$('#homeQuery')?.value.trim();
+ if(!value)return;
+ openDictionary();
+ lookupEdit(value);
+}
 function home(){
  const i=sceneIndex(),white=scenes[i][2],word=sceneCaption(i),p=plan();
  const label=word[0].toUpperCase()+word.slice(1);
  const due=reviewQueue(p);
  return `<section class="scenic ${white?'whiteink':''}" style="background-image:url(${sceneURL(i)})"><div class="landing">
  ${btn('profile','<img alt="" src="assets/bird.svg">','avatar','','个人主页')}
+ ${homeSearch()}
  ${btn('sceneWord',esc(label),'caption',word,'查看 '+label+' 的释义')}
  <div class="homeTasks">
  <div class="pair">${btn('study','Learn<em>'+p.bookTotal+'</em>','glass','fresh','学习新词，词书共 '+p.bookTotal+' 词')}${btn('study','Review<em>'+due.length+'</em>','glass','due','复习单词，共 '+due.length+' 词')}</div></div>
@@ -663,7 +673,7 @@ function act(a,v,b){
  }
  close();save();render();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(b.dataset.act,b.dataset.v,b)});
+document.addEventListener('click',e=>{if(e.target.closest('#homeSearchSubmit')){submitHomeSearch();return}const b=e.target.closest('[data-act]');if(b)act(b.dataset.act,b.dataset.v,b)});
 document.addEventListener('change',e=>{
  const k=e.target.dataset.setting;if(!k)return;
  if(k==='daily'){
@@ -680,6 +690,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='bookSearch'){params.term=e.target.value;$('#shelf').innerHTML=shelf()}else if(e.target.id==='query'){params.limit=40;params.q=e.target.value;if(page==='search')window.scrollTo(0,0);$('#results').innerHTML=results()}});
 document.addEventListener('keydown',e=>{
  if(dialog.open||e.isComposing)return;
+ if(page==='home'&&e.key==='Enter'&&e.target.id==='homeQuery'){e.preventDefault();submitHomeSearch();return}
  if(page==='search'&&e.key==='Enter'&&e.target.id==='query'){e.preventDefault();$('#results .wordtext')?.click();return}
  if(e.key==='Escape')back();
  if(page==='home'&&['ArrowRight','ArrowLeft'].includes(e.key))switchScene(sceneIndex()+(e.key==='ArrowLeft'?-1:1));
